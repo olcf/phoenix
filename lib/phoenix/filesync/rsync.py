@@ -88,6 +88,7 @@ class RsyncFilesync(Filesync):
                 task.resume()
                 rc = task.node_retcode(index)
                 if rc != 0:
+                    logging.error('rsync error - %s - %s', task.node_buffer(index).decode("utf-8"), task.node_error(index).decode("utf-8"))
                     return (False, 'rsync error')
 
         if parallel:
