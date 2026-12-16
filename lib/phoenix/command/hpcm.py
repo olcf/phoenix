@@ -364,7 +364,7 @@ class HpcmCommand(Command):
             if 'location' in n and n.get('location').isalnum():
                 it.addraw('alias_groups', 'cm-geo-name:%s' % n['location'])
             if n['plugin'] == 'cray_ex' and n.get('type', 'generic') == 'compute':
-                it.addraw('card_type', 'IPMI')
+                it.addna('card_type', 'bmccardtype', 'IPMI')
                 it.addna('rack_nr', 'racknum')
                 it.addna('chassis', 'chassis')
                 it.addna('tray', 'slot')
@@ -384,7 +384,7 @@ class HpcmCommand(Command):
                     leaderidx = (n['nodeindex'] - usersettings['startnid']) % len(usersettings['leaderlist'])
                     it.addraw('su_leader', (usersettings['leaderlist'][leaderidx]))
             else:
-                it.addraw('card_type', 'ILO')
+                it.addna('card_type', 'bmccardtype', 'ILO')
         return ', '.join(it.paramlist), command
 
     @classmethod
